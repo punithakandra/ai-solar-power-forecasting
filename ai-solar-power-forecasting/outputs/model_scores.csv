@@ -1,0 +1,5 @@
+Model,R2,MAE,RMSE,R2 spread (+/-)
+Baseline (always the average),-0.0586,1053.8874,1560.8376,3.3179
+Linear Regression,0.8147,309.9858,653.0449,0.3771
+Random Forest,0.845,245.9833,597.2341,0.1669
+Gradient Boosting,0.846,252.7021,595.2569,0.1669

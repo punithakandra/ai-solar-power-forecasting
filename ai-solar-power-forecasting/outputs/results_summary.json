@@ -1,0 +1,12 @@
+{
+  "best_model": "Gradient Boosting",
+  "scores": {
+    "R2": 0.846,
+    "MAE": 252.7021,
+    "RMSE": 595.2569,
+    "R2 spread (+/-)": 0.1669
+  },
+  "outage_days_removed": 18,
+  "actual_energy_kwh": 5998376,
+  "predicted_energy_kwh": 6188904
+}
