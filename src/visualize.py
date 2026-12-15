@@ -35,19 +35,23 @@ def plot_data_quality(df, outage_mask, outdir):
 
 
 def plot_model_comparison(table, outdir):
-    t = table.drop(index="Baseline (always the average)")
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    cols = [GREY, BLUE, GREEN][: len(t)]
-    b1 = axes[0].bar(t.index, t["R2"], color=cols)
+    """Daylight-hours scores. Grey bars are simple baselines, coloured bars are models."""
+    t = table.drop(index="Baseline (always the average)")  # R2 below 0, off the chart
+    model_colors = {"Linear Regression": BLUE, "Random Forest": GREEN, "Gradient Boosting": ORANGE}
+    labels = [n.replace("Baseline ", "").strip("()").capitalize() if n.startswith("Baseline") else n
+              for n in t.index]
+    cols = [model_colors.get(n, GREY) for n in t.index]
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4))
+    b1 = axes[0].bar(labels, t["Day R2"], color=cols)
     axes[0].bar_label(b1, fmt="%.2f", padding=3)
-    axes[0].set_title("Accuracy (R2) - higher is better")
+    axes[0].set_title("Accuracy in daylight hours (R2) - higher is better")
     axes[0].set_ylim(0, 1)
-    axes[0].tick_params(axis="x", rotation=12)
-    b2 = axes[1].bar(t.index, t["MAE"], color=cols)
-    axes[1].bar_label(b2, fmt="%.0f", padding=3)
-    axes[1].set_title("Average error (MAE) - lower is better")
-    axes[1].set_ylim(0, t["MAE"].max() * 1.15)
-    axes[1].tick_params(axis="x", rotation=12)
+    axes[0].tick_params(axis="x", rotation=20)
+    b2 = axes[1].bar(labels, t["Day nMAE"] * 100, color=cols)
+    axes[1].bar_label(b2, fmt="%.0f%%", padding=3)
+    axes[1].set_title("Average error as % of average output - lower is better")
+    axes[1].set_ylim(0, t["Day nMAE"].max() * 100 * 1.2)
+    axes[1].tick_params(axis="x", rotation=20)
     _save(fig, "2_model_comparison.png", outdir)
 
 

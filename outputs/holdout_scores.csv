@@ -1,0 +1,7 @@
+Model,R2,MAE,RMSE,Day R2,Day MAE,Day nMAE
+Baseline (always the average),-0.0284,910.354,1297.2929,-0.0506,1061.9718,0.9335
+Baseline (same hour yesterday),0.3793,394.5293,1007.9031,0.2267,811.4635,0.7133
+"Baseline (sunlight only, linear)",0.7179,292.6642,679.4731,0.6485,603.1557,0.5302
+Linear Regression,0.7086,311.4211,690.615,0.638,610.8364,0.5369
+Random Forest,0.7785,246.4384,602.0092,0.724,507.8558,0.4464
+Gradient Boosting,0.7821,242.325,597.197,0.7285,497.0245,0.4369

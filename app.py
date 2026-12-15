@@ -1,4 +1,6 @@
 """Streamlit dashboard: live solar forecast.  Run:  streamlit run app.py"""
+import json
+
 import pandas as pd
 import streamlit as st
 
@@ -50,11 +52,17 @@ with st.expander("Hourly weather used"):
 
 st.subheader("How accurate is the model?")
 try:
-    scores = pd.read_csv("outputs/model_scores.csv", index_col=0).loc["Gradient Boosting"]
+    with open("outputs/results_summary.json") as f:
+        summary = json.load(f)
+    dev, hold = summary["development_scores"], summary["holdout_scores"]
     a, b, c = st.columns(3)
-    a.metric("R² (unseen months)", f"{scores['R2']:.2f}")
-    b.metric("Average error (MAE)", f"{scores['MAE']:.0f}")
-    c.metric("RMSE", f"{scores['RMSE']:.0f}")
+    a.metric("Daytime R² (unseen months)", f"{dev['Day R2']:.2f}")
+    b.metric("Daytime error vs average output", f"{dev['Day nMAE']:.0%}")
+    c.metric("Daytime R² on 2 harder held-out months", f"{hold['Day R2']:.2f}")
+    st.caption(
+        "Measured on the 2017 plant with measured weather, scored on daylight hours only. "
+        "Accuracy at another site, or with forecast weather, is unknown and likely lower."
+    )
 except (FileNotFoundError, KeyError):
     st.info("Run `python main.py` to create the accuracy scores.")
 
