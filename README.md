@@ -155,4 +155,14 @@ All credit for collecting and sharing the data goes to its original authors. The
 ## 📜 License
 Code: MIT - free to use and learn from.
 
-**Author:** Punitha Kandra
+
+
+## Live forecast
+
+Run `python main.py` once, then `python live.py [latitude longitude]`.
+Each run downloads fresh weather from Open-Meteo and predicts hourly solar
+output for today and the next two days. The default location is Hyderabad.
+
+**Limits:** the model was trained on one 2017 plant in a cooler climate, and
+the live weather is forecast data, not measured data. Results are a demo
+of the pipeline, not a calibrated forecast for a real plant.
