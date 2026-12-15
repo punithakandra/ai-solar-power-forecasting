@@ -166,3 +166,6 @@ output for today and the next two days. The default location is Hyderabad.
 **Limits:** the model was trained on one 2017 plant in a cooler climate, and
 the live weather is forecast data, not measured data. Results are a demo
 of the pipeline, not a calibrated forecast for a real plant.
+
+
+- **Timestamp lag:** radiation leads plant output by about 1 to 2 hours (see `check_timestamps.py`). The model handles this with lagged radiation features.
