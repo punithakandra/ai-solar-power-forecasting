@@ -113,6 +113,7 @@ model, features = saved["model"], saved["features"]
 
 ## ⚠️ Honest limits
 
+- **Timestamp lag:** radiation leads plant output by about 1 to 2 hours (see `check_timestamps.py`). The model handles this with lagged radiation features.
 - **Only one year of data.** The AI never sees the same month twice, so it has less to learn from. More years would improve it, especially in winter.
 - **Weather inputs are measured values.** A real forecasting system would use *forecast* weather, which is less accurate. Expect somewhat lower accuracy in practice.
 - **Units:** output is treated as kWh per hour. Check this against your dataset's documentation.
@@ -166,6 +167,3 @@ output for today and the next two days. The default location is Hyderabad.
 **Limits:** the model was trained on one 2017 plant in a cooler climate, and
 the live weather is forecast data, not measured data. Results are a demo
 of the pipeline, not a calibrated forecast for a real plant.
-
-
-- **Timestamp lag:** radiation leads plant output by about 1 to 2 hours (see `check_timestamps.py`). The model handles this with lagged radiation features.
