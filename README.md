@@ -1,4 +1,5 @@
 # ☀️ AI-Powered Solar Power Forecasting
+**Live demo:** https://ai-solar-power-forecasting-lqgdqmtus6hraaotmtquvq.streamlit.app/
 
 **Renewable energy + machine learning.** This project predicts how much electricity a solar plant will produce each hour from weather data, and it is tested honestly, on months the AI has never seen.
 
