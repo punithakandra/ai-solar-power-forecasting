@@ -10,9 +10,9 @@ Usage:  python dsm.py
 import numpy as np
 import pandas as pd
 
-from src.data_loader import TARGET, flag_outage_days, load_data
+from src.data_loader import TARGET, daylight_mask, flag_outage_days, load_data
 from src.features import build_features
-from src.models import cross_validate_all
+from src.models import ML_MODELS, oof_predictions, persistence_forecast, score
 
 RULES = {
     "tolerance_pct": 5.0,      # free band, % of plant capacity (solar; verify current value)
@@ -41,14 +41,22 @@ def deviation_charges(schedule, actual, capacity, rules=RULES):
 
 def main():
     df = load_data()
-    df = df[~flag_outage_days(df)].reset_index(drop=True)
-    X, y = build_features(df), df[TARGET]
-    _, oof = cross_validate_all(X, y, df["time"].dt.month)
+    outage = flag_outage_days(df)
+    keep = ~outage.to_numpy()
+    X = build_features(df)[keep].reset_index(drop=True)
+    clean = df[keep].reset_index(drop=True)
+    y, months = clean[TARGET], clean["time"].dt.month
+    daylight = daylight_mask(df)[keep].reset_index(drop=True)
+    yesterday = persistence_forecast(df, outage)[keep].reset_index(drop=True).to_numpy()
     capacity = y.max()  # proxy for plant capacity
 
+    # best ML model by daytime R2 on months it never saw during training
+    preds = {m: oof_predictions(X, y, months, m) for m in ML_MODELS}
+    best = max(preds, key=lambda m: score(y, preds[m], daylight)["Day R2"])
+
     schedules = {
-        "ML forecast (Gradient Boosting)": oof["Gradient Boosting"],
-        "Naive: same hour yesterday": y.shift(24).bfill().to_numpy(),
+        f"ML forecast ({best})": preds[best],
+        "Naive: same hour yesterday": yesterday,
         "Naive: always the average": np.full(len(y), y.mean()),
     }
     revenue = (y * RULES["tariff_per_kwh"]).sum()
@@ -70,11 +78,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-    ## Deviation penalty estimate
-
-`python dsm.py` compares three schedules (ML forecast, same hour yesterday,
-daily average) and estimates deviation penalties against actual output.
-The tolerance band, slabs and tariff are illustrative placeholders in the
-`RULES` dictionary, because real rules vary by regulation, state and PPA.
-Use it to compare schedules, not to quote rupee amounts.

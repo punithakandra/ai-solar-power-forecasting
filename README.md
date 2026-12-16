@@ -190,3 +190,11 @@ output for today and the next two days. The default location is Hyderabad.
 **Limits:** the model was trained on one 2017 plant in a cooler climate, and
 the live weather is forecast data, not measured data. Results are a demo
 of the pipeline, not a calibrated forecast for a real plant.
+
+## Deviation penalty estimate
+
+`python dsm.py` compares three schedules (ML forecast, same hour yesterday,
+daily average) and estimates deviation penalties against actual output.
+The tolerance band, slabs and tariff are illustrative placeholders in the
+`RULES` dictionary, because real rules vary by regulation, state and PPA.
+Use it to compare schedules, not to quote rupee amounts.
